@@ -28,6 +28,14 @@ dotfiles/
 
 ```bash
 git clone <仓库地址> ~/dotfiles
+//安装zsh插件管理器zinit 
+bash -c "$(curl --fail --show-error --silent --location https://raw.githubusercontent.com/zdharma-continuum/zinit/HEAD/scripts/install.sh)"
+//安装tmux插件管理器tpm 
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+//安装vim插件管理器
+sh -c 'curl -fLo "${XDG_DATA_HOME:-$HOME/.local/share}"/nvim/site/autoload/plug.vim --create-dirs \
+       https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+
 ln -s ~/dotfiles/.zshrc ~/.zshrc
 ln -s ~/dotfiles/.zsh ~/.zsh
 ln -s ~/dotfiles/tmux/.tmux.conf ~/.tmux.conf

@@ -18,5 +18,3 @@ zinit light-mode for \
   zdharma-continuum/history-search-multi-word \
   olets/zsh-abbr
 
-# app extrance
-zinit snippet $HOME/.zsh/guiapp.zsh
