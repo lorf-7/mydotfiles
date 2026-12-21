@@ -1,3 +1,19 @@
+_pure_rprompt_precmd() {
+  local mem_total mem_avail
+  mem_total=$(awk '/MemTotal/{print $2}' /proc/meminfo)
+  mem_avail=$(awk '/MemAvailable/{print $2}' /proc/meminfo)
+  if [[ -n "$mem_total" && -n "$mem_avail" && "$mem_total" -gt 0 ]]; then
+    local mem_used=$(( (mem_total - mem_avail) * 100 / mem_total ))
+    _pure_mem_str="mem ${mem_used}%%"
+  else
+    _pure_mem_str=""
+  fi
+  _pure_date_str="%D{%m-%d %H:%M}"
+}
+
+add-zsh-hook precmd _pure_rprompt_precmd
+
+
 function y() {
 	local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
 	command yazi "$@" --cwd-file="$tmp"
@@ -5,3 +21,38 @@ function y() {
 	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
 	command rm -f -- "$tmp"
 }
+
+# 统一app入口
+# app() {
+#   emulate -L zsh
+#   setopt local_options
+#
+#   local -a dirs entries
+#   local -A seen
+#   local d f id name pick
+#
+#   dirs=( ${XDG_DATA_HOME:-$HOME/.local/share}/applications )
+#   for d in ${(s.:.)XDG_DATA_DIRS:-/usr/local/share:/usr/share}; do
+#     dirs+=( ${d%%/}/applications )
+#   done
+#
+#   for d in $dirs; do
+#     for f in "$d"/*.desktop(N-.); do          # N 空匹配静默, - 关掉符号链接跟随?, . 仅普通文件
+#       id=$f:t                                  # zsh 内置 basename
+#       (( ${+seen[$id]} )) && continue          # 同名 desktop id 只留优先级高的
+#       seen[$id]=1
+#       grep -qi '^NoDisplay=true' $f && continue
+#       name=$(awk '/^Name\[zh_CN\]=/{sub(/^[^=]*=/,"");z=$0}
+#                   /^Name=/{sub(/^[^=]*=/,"");e=$0}
+#                   END{print (z!=""?z:e)}' $f)
+#       [[ -n $name ]] && entries+=( "$name"$'\t'"$f" )
+#     done
+#   done
+#
+#   pick=$(print -rl -- ${(o)entries} |
+#          fzf --with-nth=1 -d '\t' --reverse --height=60% \
+#              --preview 'grep -m3 -iE "^(Name=|Comment=|Exec=)" {2}') || return
+#   [[ -n $pick ]] || return
+#   setsid gio launch "${pick#*$'\t'}" >/dev/null 2>&1 &
+# }
+#

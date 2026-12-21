@@ -19,6 +19,9 @@ autoload -Uz add-zsh-hook
 source ~/.zsh/.zinitrc
 source ~/.zsh/.zshfn
 
+# nvm_init
+source /usr/share/nvm/init-nvm.sh
+
 # zoxide
 eval "$(zoxide init zsh)"
 
@@ -46,3 +49,7 @@ setopt HIST_REDUCE_BLANKS    # 去除命令首尾多余空白
 setopt HIST_VERIFY           # 历史展开时先显示再确认执行
 
 # the area for alias
+
+
+figlet Welcom Home ! | lolcat
+fortune | cowsay -f "$(cowsay -l | tail -n+2 | tr ' ' '\n' | shuf -n 1)" | lolcat
