@@ -17,6 +17,7 @@ autoload -Uz _zinit
 autoload -Uz add-zsh-hook
 
 source ~/.zsh/.zinitrc
+source ~/.zsh/.zshfn
 
 # zoxide
 eval "$(zoxide init zsh)"
